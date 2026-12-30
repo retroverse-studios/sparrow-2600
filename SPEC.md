@@ -37,9 +37,9 @@ The aim is to see how much the 6507 and TIA can do. No ARM, DPC+ or other coproc
 | Computer players | Simulated in Python, 2,500 rounds per line-up |
 | Solitaire deals | Generated and solved in Python |
 | Tile readability | Mock-up only, not seen on a TV |
-| Display kernel, paddle reading | Cycle counts on paper only, **never run** |
+| Display kernel, paddle reading | Built in milestone 1. Correct in emulation. **The hardware tests come next** |
 | RAM, ROM and 6507 speed figures | Estimates |
-| Cartridge format on your hardware | Reported by others, **not tested by us** |
+| Cartridge format on your hardware | Tested with the milestone 0 cartridge. Michael's report, 30 December 2026: "All passed." |
 
 ### Not in version 1
 
@@ -105,6 +105,7 @@ Found while building milestone 0:
 - The studio's own *B3/S23* is an E7 cartridge that uses the RAM. Its manual records it running from a Harmony on a real 2600. It does not check every bank.
 - Someone on AtariAge reported an E7 game that ran in Stella and locked up on a Harmony at the first bank switch (https://forums.atariage.com/topic/340351-issues-with-e7-style-bank-switching/). We have seen only a search extract, not the cause.
 - The UnoCart firmware uses the same addresses as section 3.2.
+- Michael ran the test cartridge and reported "All passed." E7 is confirmed.
 
 ### 3.2 E7 memory map
 
@@ -170,11 +171,15 @@ Rules:
 
 `LDA (ptr),Y` plus `STA` takes 8 cycles. Load write 6 into X beforehand so that it only needs a 3-cycle `STX`. The six graphics writes then use about 50 of the 76 cycles in a line.
 
+**As built in milestone 1** (`src/kernel.inc`), the writes finish on cycles 14, 22, 37, 45, 53 and 56 of the even line, and 11, 19, 40, 48, 56 and 59 of the odd line.
+
 **Moving 8 pixels each way.** A normal HMOVE can move 8 right but only 7 left, so use two kinds:
 
 1. At the start of the odd line, strobe HMOVE normally with `HMP0` and `HMP1` set to `$80` (8 right).
 2. At the end of the odd line, strobe HMOVE so that it finishes on cycle 73 or 74 with `HMP0` and `HMP1` set to `$00`. A late HMOVE shifts motion by 8 pixels left, which returns both players to the start.
 3. Do not change the HM registers within about 24 cycles of either strobe.
+
+As built, the strobes finish on cycles 3 and 73. The even line sets the HM registers on 61 and 65, and the odd line clears them on 29. The studio's Atari Lab Kit moves its sprites the same way.
 
 **Risk:** late HMOVE is the part most likely to vary between console revisions, clones and emulators. Test it on real hardware first.
 
@@ -191,9 +196,11 @@ Rules:
 
 Each cell row has an upper colour (pixel rows 0 to 4) and a lower colour (rows 5 to 9). On number tiles the digit and the suit mark then differ. Winds and dragons use all the rows, so their letters change colour halfway down.
 
-Split the row loop into two loops and change colour once between them. A colour change on every line would cost about 10 cycles per pair of lines, which may be needed for paddles (section 8.3).
+**Changed in milestone 1.** The plan was to split the row loop in two and change colour once between them, because a colour for every row of dots might leave no time for the paddle. Both fit. Each row of dots takes its colour from an 11-byte table, called a style, and each cell row has a pointer to its style. Two colours is one kind of style. There can be others, such as a different split for letters.
 
 **Budget per pair of scanlines (152 cycles):** graphics about 100, HMOVE and its registers about 22, loop and sync about 8. That leaves about 22 cycles.
+
+As built: graphics 100, colours 13, HMOVE and its registers 18, paddle 11, loop 5. That is 147, so 5 cycles are left. Anything new inside the loop has to replace something.
 
 ### 4.5 Tiles
 
@@ -543,6 +550,8 @@ Paddles suit this game, because choosing from a hand is a left and right movemen
 - **Position:** `INPT0` to `INPT3`. Read only the active player's paddle.
 - **How a position is read:** hold the ports at ground with `VBLANK` bit 7, release them, then count scanlines until the input goes high. The count is the position.
 - That means checking the input inside the kernel, at about 9 cycles per pair of lines. The budget in section 4.4 has about 22 spare.
+- **As built in milestone 1:** the check takes 11 cycles, on the even line of each pair, 80 times down the picture. It counts the pairs after the input goes high, so a position is 0 to 80. It uses `ADC`, not a branch, so it takes the same time whatever it reads.
+- **Expect half a turn.** 6502.ts takes a full turn to be 380 lines, and the picture is 192, so the count reaches 80 with the paddle about centred and the rest of the turn does nothing. That is still more than 6 steps for each of 12 columns. A real paddle has to confirm it, and show how much it jitters.
 - **Fallback:** check only in the gaps between cell rows and treat the paddle as left, centre or right to scroll the cursor.
 - Smooth the reading so that the cursor does not jitter.
 - In menus, turn to choose a line and press to change it.
@@ -651,15 +660,15 @@ Do not build game logic until M0 and M1 have been checked on real hardware.
 
 ### M0: Cartridge check
 
-- [ ] Small E7 ROM that fills and checks all four 256-byte RAM banks and all ROM banks, and shows pass or fail
-- [ ] Run on Harmony Encore, original Harmony if available, UnoCart, PlusCart, RetroN 77 and 2600+
-- [ ] Format confirmed, or a new choice recorded
+- [x] Small E7 ROM that fills and checks all four 256-byte RAM banks and all ROM banks, and shows pass or fail
+- [x] Run on Harmony Encore, original Harmony if available, UnoCart, PlusCart, RetroN 77 and 2600+ (reported as "All passed", not machine by machine)
+- [x] Format confirmed, or a new choice recorded
 
 ### M1: Display
 
-- [ ] 12 x 8 grid showing all tiles and text, in Steady and Blend
-- [ ] Two colours per row
-- [ ] Second build that also reads one paddle
+- [x] 12 x 8 grid showing all tiles and text, in Steady and Blend
+- [x] Two colours per row
+- [x] Second build that also reads one paddle
 - [ ] Stable 262 scanlines, checked on a real 7800 and a 2600 Jr
 - [ ] Decisions recorded: kernel, colours, paddle method
 
@@ -717,8 +726,8 @@ On each: steady picture, tile alignment in both views, cartridge RAM, every cont
 
 ## 14. Open questions
 
-1. Does E7 run on every flash cart and console here? (M0)
-2. Can the kernel do two colours and paddles together? (M1)
+1. Does E7 run on every flash cart and console here? **Yes, 30 December 2026: "All passed."** (M0)
+2. Can the kernel do two colours and paddles together? **Yes in emulation.** Real consoles next. (M1)
 3. Is 16K enough for everything in section 10.3?
 4. Is a 3-second claim window right, and is the WATCH line helpful or too much?
 5. Should HARD learn to build valuable hands for the 3 faan game?

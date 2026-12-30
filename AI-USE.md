@@ -4,14 +4,14 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 
 ## Where the project is
 
-The project has a specification, the rules in Python, a mock-up of three screens, a web page, and a small test cartridge that checks the cartridge format. There is no game to play yet.
+The project has a specification, the rules in Python, a mock-up of three screens, a web page, and two small test cartridges: one checks the cartridge format, the other draws the tiles and text. There is no game to play yet.
 
 ## What generative AI models did
 
 - **Specification.** Wrote [`SPEC.md`](SPEC.md) through three drafts, including the display method, the memory plan, the cartridge format, the Beginner rules and the milestones.
-- **Code.** Wrote the rules, scoring, computer players and solitaire dealer in [`tools/sparrow_reference.py`](tools/sparrow_reference.py), and the 6502 assembly of the test cartridge in [`src/m0_e7check.asm`](src/m0_e7check.asm), with its font. There is no game code yet.
+- **Code.** Wrote the rules, scoring, computer players and solitaire dealer in [`tools/sparrow_reference.py`](tools/sparrow_reference.py), and the 6502 assembly of the two test cartridges, [`src/m0_e7check.asm`](src/m0_e7check.asm) and [`src/m1_display.asm`](src/m1_display.asm). The second holds the display code the game will use, [`src/kernel.inc`](src/kernel.inc). There is no game code yet.
 - **Tests.** Wrote the checks described below.
-- **Art.** Designed the tiles in the spec and made the mock-up.
+- **Art.** Designed the tiles in the spec, drew them and the letters in [`tools/glyphs.py`](tools/glyphs.py), and made the mock-up.
 - **Text and site.** Wrote the README, the journal, this page and the [landing page](https://sparrow-2600.retroverse.studio/).
 - **Research.** Looked up the Hong Kong rules, earlier games, controllers and cartridge formats. The sources are linked in the spec.
 - **Sound.** None yet.
@@ -35,11 +35,12 @@ I am a long-time watcher of the 2600 scene who makes things with AI. I am not an
 
 ## How the work is checked
 
-- There is no game to play yet. I run the test cartridge on real consoles, and [`HARDWARE.md`](HARDWARE.md) has the results as they come in. When there is a game, I will play it in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. I also have an UnoCart and a Wi-Fi cartridge and plan to test on those.
+- There is no game to play yet. I run the test cartridges on real consoles. The first one passed. [`HARDWARE.md`](HARDWARE.md) has the results as they come in. When there is a game, I will play it in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. I also have an UnoCart and a Wi-Fi cartridge and plan to test on those.
 - I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
-- `make test` runs the test cartridge in a cycle-exact model of the 6507, from random power-on states, for both TV formats. It also runs it on 17 cartridges broken on purpose, each with one fault, and expects it to report that fault. Every frame must be 262 TV lines.
+- `make test` runs the first test cartridge in a cycle-exact model of the 6507, from random power-on states, for both TV formats. It also runs it on 17 cartridges broken on purpose, each with one fault, and expects it to report that fault. Every frame must be 262 TV lines.
+- It runs the display test in the same model, and checks every byte sent to the picture against the drawings in `tools/glyphs.py`, and the cycle it arrives on. It also turns a pretend paddle.
 - `make test` also checks the Python rules. It tries all 118,800 one-suit hands and expects 13,259 wins, scores 17 example hands, checks payments and claims, and replays 60 solitaire deals to an empty board. It also plays 40 simulated rounds, in which no tile may go missing and the scores must total zero.
-- The display timing, memory and speed figures in the spec are worked out on paper. Milestones 0 and 1 test them.
+- The display timing, memory and speed figures in the spec are worked out on paper. Milestone 1 has tested the display timing in emulation. Real consoles come next.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/sparrow-2600/issues) or send a pull request.
 

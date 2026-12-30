@@ -21,7 +21,7 @@
 <header class="wrap">
   <h1>Sparrow <span>2600</span></h1>
   <p class="lede">Mahjong for the Atari 2600. Play solitaire on your own, or sit down at a table for four and let the console fill the empty seats.</p>
-  <p class="state"><strong>In development. There is no game ROM yet.</strong> So far there is a specification, the rules in working Python, the mock-up below, and a small test cartridge that checks the cartridge format. There is no game to play or download.</p>
+  <p class="state"><strong>In development. There is no game ROM yet.</strong> So far there is a specification, the rules in working Python, the mock-up below, and two small test cartridges, one for the cartridge format and one for the display. There is no game to play or download.</p>
 </header>
 
 <main class="wrap">
@@ -63,8 +63,8 @@
   <h2>Milestones</h2>
   <p>They are done in order. The first two are tests on real consoles, because the rest depends on them. None is finished yet.</p>
   <ol class="miles">
-    <li class="next"><b>M0</b><div><h3>Cartridge check <span>Now</span></h3><p>A small ROM that tests the cartridge format on several consoles and flash cartridges. It is built and passes in emulation. The hardware tests come next.</p></div></li>
-    <li><b>M1</b><div><h3>Display</h3><p>Twelve tiles across and eight down, with a steady picture.</p></div></li>
+    <li><b>M0</b><div><h3>Cartridge check <span>Done</span></h3><p>A small ROM that tests the cartridge format. It has passed on real consoles.</p></div></li>
+    <li class="next"><b>M1</b><div><h3>Display <span>Now</span></h3><p>Twelve tiles across and eight down, with a steady picture. It is built and works in emulation. The hardware tests come next.</p></div></li>
     <li><b>M2</b><div><h3>Tiles</h3><p>Can someone new to them tell 42 tiles apart from the sofa?</p></div></li>
     <li><b>M3</b><div><h3>Solitaire</h3><p>The first release you can play.</p></div></li>
     <li><b>M4</b><div><h3>Beginner table</h3><p>One person against three computer players.</p></div></li>
@@ -83,7 +83,7 @@
 
 <section>
   <h2>How it is made</h2>
-  <p>Sparrow 2600 is made with the help of generative AI models, under the direction of Michael Borck. The models wrote the specification, the Python rules, the test cartridge, the mock-up and this page. Michael decides what the game is, and will check it by playing it. <a href="https://github.com/retroverse-studios/sparrow-2600/blob/main/AI-USE.md">How AI is used</a> says which parts the models made and how the work is checked.</p>
+  <p>Sparrow 2600 is made with the help of generative AI models, under the direction of Michael Borck. The models wrote the specification, the Python rules, the test cartridges, the tiles, the mock-up and this page. Michael decides what the game is, and will check it by playing it. <a href="https://github.com/retroverse-studios/sparrow-2600/blob/main/AI-USE.md">How AI is used</a> says which parts the models made and how the work is checked.</p>
   <ul class="links">
     <li><a href="https://github.com/retroverse-studios/sparrow-2600">The project on GitHub</a></li>
     <li><a href="https://github.com/retroverse-studios/sparrow-2600/blob/main/SPEC.md">The specification</a></li>

@@ -40,4 +40,54 @@ The first pass takes about 13 seconds and later ones about 6. Leave it for a few
 | SD card or flash cart | RetroN 77 | | | |
 | Whichever cart it accepts | 2600+ | | | |
 
-**Decision:** open. E7 is confirmed, or a new choice is recorded here and in section 3 of [`SPEC.md`](SPEC.md).
+**Reported by Michael, 30 December 2026:** "All passed." The report did not go machine by machine, so the rows above stay empty until Michael fills them in.
+
+**Decision:** E7 is confirmed, on that report.
+
+## Milestone 1: the display test
+
+This is the picture the game will use: 12 tiles across, 8 down, two colours in a row, no flicker. The trick it rests on, moving the sprites back at the very end of a line (a late `HMOVE`), is the part most likely to differ between consoles.
+
+**Build:** `make`. Start with the paddle build, because it has every screen:
+
+- `build/sparrow-m1-paddle-pal60.bin` for PAL consoles
+- `build/sparrow-m1-paddle-ntsc.bin` for NTSC consoles and emulators
+
+`build/sparrow-m1-pal60.bin` and `build/sparrow-m1-ntsc.bin` are the same without the paddle. Try one only if the paddle build goes wrong, to see whether the paddle is the cause.
+
+| Control | Does |
+| --- | --- |
+| Joystick left and right, or the two paddle buttons | The screen before, or after |
+| SELECT, or fire | STEADY or BLEND |
+| RESET | Back to the first screen |
+
+Without a joystick the first paddle's button goes forward. The screens, in order:
+
+| Screen | Look for |
+| --- | --- |
+| 1. SPARROW 2600 | Every tile. White above, blue below |
+| 2. RAISED TILES | The same with a line under each |
+| 3. Letters | Every letter and digit |
+| 4. Menu | Is text this size readable from the couch? |
+| 5. Solitaire | A full board. The busiest screen |
+| 6. Table game | A hand, discards and a call |
+| 7. Blocks | **The one that shows a fault.** Full rows of blocks, rows with every second block, and rows with every fourth. Most have a colour for each row of dots. Blocks should be the same width, evenly spaced, with nothing between them but one thin dark gap. Stray dots or a ragged edge mean the timing is out |
+| 8. PADDLE | Only in the paddle build. See below |
+
+**What is right in emulation:** columns 2, 4, 6 and so on sit one line lower than their neighbours. There are thin dark lines across everything. In BLEND the dark lines fill in and the picture shimmers.
+
+**Wrong:** every second column missing or on top of its neighbour, tiles that slide sideways from row to row, a picture that rolls or jumps, or one that breaks up when the console is warm.
+
+**Paddle:** plug a pair into the left port and use the first one. `NOW` is the position, 0 to 80, with an arrow under one of 12 tiles. `LOWEST` and `HIGHEST` are the extremes over the last second. Hold the paddle still in a few places and note how far apart those two are: that is the jitter. Then note how much of the full turn it takes to go from 0 to 80. The count stops at the bottom of the picture, so expect about half the turn to do nothing. With a joystick plugged in it reads 80.
+
+| Console | Cartridge | Steady picture | Screen 7 clean | STEADY or BLEND looks better | Paddle: jitter, share of the turn | Date and notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Modded 7800 (PAL) | Harmony Encore | | | | | |
+| 2600 Jr (PAL) | PlusCart | | | | | |
+| Four switch or six switch | UnoCart | | | | | |
+| RetroN 77 | SD card or flash cart | | | | | |
+| 2600+ | Whichever cart it accepts | | | | | |
+
+The 7800 and the 2600 Jr are the two that milestone 1 needs. The others can come later.
+
+**Decision:** open. Section 4 of [`SPEC.md`](SPEC.md) has the fallbacks if the late `HMOVE` fails.

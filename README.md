@@ -2,7 +2,7 @@
 
 Mahjong for the Atari 2600: a solitaire game and a four-seat table game on one cartridge.
 
-**Status, 30 December 2026: in development. There is no game to play yet.** What exists is a [specification](SPEC.md), the rules in working Python, a mock-up of three screens, and a small test cartridge for milestone 0. It checks that a console and flash cartridge can run the E7 format. It passes in emulation, and [`HARDWARE.md`](HARDWARE.md) has the results from real machines as they come in.
+**Status, 30 December 2026: in development. There is no game to play yet.** What exists is a [specification](SPEC.md), the rules in working Python, a mock-up of three screens, and two test cartridges. The first checks the E7 cartridge format and has passed on real consoles. The second draws the tiles and text the way the game will. It works in emulation, and the hardware tests come next. [`HARDWARE.md`](HARDWARE.md) has the results.
 
 ![Mock-up of three planned screens: the menu, a solitaire board and the table game](docs/sparrow-2600-mockup.png)
 
@@ -22,8 +22,8 @@ Mahjong for the Atari 2600: a solitaire game and a four-seat table game on one c
 
 | | Milestone | Status |
 | --- | --- | --- |
-| M0 | Cartridge check | Built, waiting for hardware results |
-| M1 | Display | |
+| M0 | Cartridge check | Done |
+| M1 | Display | Built, waiting for hardware results |
 | M2 | Tiles | |
 | M3 | Solitaire, the first playable release | |
 | M4 | Beginner table, one person | |
@@ -39,9 +39,9 @@ Section 12 of the spec has the checklist for each.
 You need Python 3 and [DASM](https://dasm-assembler.github.io/).
 
 ```sh
-make           # build the test cartridge, NTSC and PAL60, in build/
-make test      # check the cartridge and the rules, about half a minute
-make run       # open the test cartridge in Stella
+make           # build the test cartridges, NTSC and PAL60, in build/
+make test      # check the cartridges and the rules, about half a minute
+make run       # open the display test in Stella
 make sim       # simulate rounds between computer players (slow)
 make preview   # the landing page, at http://localhost:8000
 ```
@@ -52,7 +52,7 @@ make preview   # the landing page, at http://localhost:8000
 | --- | --- |
 | [`SPEC.md`](SPEC.md) | The game, screen by screen, with memory plans, milestones and open questions |
 | [`tools/sparrow_reference.py`](tools/sparrow_reference.py) | The rules in Python. The 6502 code must agree with it |
-| [`HARDWARE.md`](HARDWARE.md) | How to run the test cartridge, and what happened on real machines |
+| [`HARDWARE.md`](HARDWARE.md) | How to run the test cartridges, and what happened on real machines |
 | [`JOURNAL.md`](JOURNAL.md) | How the project came about, step by step |
 | [`AI-USE.md`](AI-USE.md) | What generative AI models made, what Michael did, and how the work is checked |
 
@@ -64,7 +64,7 @@ make preview   # the landing page, at http://localhost:8000
 
 I have followed the Atari 2600 scene for years, mostly from the edges, and I am not an expert on this machine. I am new to mahjong too.
 
-Generative AI models wrote the specification, the Python rules, the test cartridge, the mock-up and the web page, under my direction. [`AI-USE.md`](AI-USE.md) says which parts the models made, what I did, and how the work is checked.
+Generative AI models wrote the specification, the Python rules, the test cartridges, the tiles, the mock-up and the web page, under my direction. [`AI-USE.md`](AI-USE.md) says which parts the models made, what I did, and how the work is checked.
 
 More of what I make this way is at [2600.retroverse.studio](https://2600.retroverse.studio/) and [worlds.retroverse.studio](https://worlds.retroverse.studio/), and I wrote about the method in [*Design the Game, Direct the AI*](https://michael-borck.github.io/design-the-game-direct-ai/).
 

@@ -71,3 +71,25 @@ Hong Kong rules need more RAM than draft 2's cartridge had, so draft 3 moved to 
 - One test on a cartridge broken on purpose failed, because the model expected the wrong answer. If the RAM does not switch, the bank filled last still reads back correctly.
 
 **Next.** Michael runs it on the consoles in `HARDWARE.md`.
+
+## 2026-12-30, session 1 continued: milestone 1, the display test
+
+**Asked.** "All passed. Lets continue."
+
+**Recorded.** E7 is confirmed. The report did not say which consoles, so `HARDWARE.md` quotes it and leaves the table for Michael.
+
+**Came back.** The display code the game will use, 126 tiles and letters drawn as text, and a cartridge of eight screens to look at them on. A second build leaves the paddle out. It all works in emulation. The hardware tests come next.
+
+**Decided, subject to the hardware.**
+
+- **Kernel:** the one in the spec. The studio's own Atari Lab Kit already moves its sprites this way, which made it less of a gamble.
+- **Colours:** a colour for every row of dots, not only two for each row of tiles. It fits, and it needs one loop where the plan had two.
+- **Paddle:** read on every second line inside the picture. It fits beside the colours, with 5 cycles in 152 to spare.
+
+**Mistakes, and what showed them.**
+
+- Frames were 263 lines, then 262 with a 263 now and then. The wait at the bottom of the screen ended so close to the end of a line that a few cycles tipped it into the next. Both waits now end near the middle of a line, and a test checks that they stay there.
+- Changing screen made one frame up to 5 lines too long, because it copied the new screen and wrote the changing text in the same frame. The text now waits a frame.
+- The picture test passed a cartridge with a wrong colour in it. It had read the right colours from the cartridge it was testing. It has its own list now. Breaking the cartridge on purpose showed this.
+
+**Next.** Michael runs it, on the 7800 and the 2600 Jr first.

@@ -2,30 +2,50 @@
 
 PYTHON ?= python3
 DASM_INC := $(shell dirname $$(dirname $$(readlink -f $$(which dasm))))/machines/atari2600
-M0       := build/sparrow-m0-ntsc.bin build/sparrow-m0-pal60.bin
+TVS      := ntsc pal60
+M0       := $(TVS:%=build/sparrow-m0-%.bin)
+M1       := $(foreach k,m1 m1-paddle,$(TVS:%=build/sparrow-$(k)-%.bin))
+ART      := tools/glyphs.py tools/m1_screens.py tools/sparrow_reference.py
+pal      = $(if $(findstring pal60,$*),1,0)
+paddle   = $(if $(findstring paddle,$*),1,0)
+DASM     = dasm $< -DPAL=$(pal) -Isrc -Igen -I$(DASM_INC) -f3 -v0
 
-.PHONY: all test sim preview run
+.PHONY: all test sim preview run run-m0
 .DELETE_ON_ERROR:
 
-# The NTSC and PAL60 ROMs. For now they are milestone 0's cartridge check.
-all: $(M0)
+# The NTSC and PAL60 ROMs: milestone 0's cartridge check, milestone 1's display
+# test, plain and with a paddle.
+all: $(M0) $(M1)
 
 gen/m0_fill0.bin: tools/m0_rom.py
 	$(PYTHON) tools/m0_rom.py fill gen
+gen/glyphs.asm: tools/glyphs.py
+	$(PYTHON) tools/glyphs.py gen
+gen/m1_screens.asm: $(ART)
+	$(PYTHON) tools/m1_screens.py gen
 
-build/sparrow-m0-ntsc.bin: TV = 0
-build/sparrow-m0-pal60.bin: TV = 1
 $(M0): build/sparrow-m0-%.bin: src/m0_e7check.asm tools/m0_rom.py gen/m0_fill0.bin
 	@mkdir -p build
-	dasm src/m0_e7check.asm -DPAL=$(TV) -Isrc -Igen -I$(DASM_INC) -f3 -v0 -obuild/m0-$*.raw -lbuild/m0-$*.lst -sbuild/m0-$*.sym
+	$(DASM) -obuild/m0-$*.raw -lbuild/m0-$*.lst -sbuild/m0-$*.sym
 	$(PYTHON) tools/m0_rom.py sums build/m0-$*.raw $@
 
-# Every test in tests/
-test: all
-	$(PYTHON) -W ignore::ResourceWarning -m unittest discover -s tests -v
+$(M1): build/sparrow-m1-%.bin: src/m1_display.asm src/kernel.inc src/e7.inc gen/glyphs.asm gen/m1_screens.asm
+	@mkdir -p build
+	$(DASM) -DPADDLE=$(paddle) -o$@ -lbuild/m1-$*.lst -sbuild/m1-$*.sym
+	@test $$(wc -c < $@) -eq 16384
 
-# The cartridge check in Stella
+# Every test in tests/, the files side by side
+TESTS    := $(patsubst tests/%.py,check-%,$(wildcard tests/test_*.py))
+.PHONY: $(TESTS)
+test: all
+	@$(MAKE) --no-print-directory -j$(words $(TESTS)) $(TESTS)
+$(TESTS): check-%:
+	$(PYTHON) -W ignore::ResourceWarning -m unittest discover -s tests -p '$*.py' -v
+
+# The display test in Stella, and the cartridge check
 run: all
+	stella build/sparrow-m1-paddle-ntsc.bin
+run-m0: all
 	stella build/sparrow-m0-ntsc.bin
 
 # The rule checks, then 500 simulated rounds for each line-up. Slow.
