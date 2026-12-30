@@ -110,7 +110,7 @@ Hong Kong rules need more RAM than draft 2's cartridge had, so draft 3 moved to 
 
 ## 2026-12-31: the tiles, looked at
 
-**Asked.** Michael tried the tile test: "bamboo looks mor elike dots, and dots look more like bamboo. Perhaps swap the symbols". The flowers, dragons, winds and seasons "all look good". Michael also suggested "a high contrast version, or one that works in black and white".
+**Asked.** Michael tried the tile test: "bamboo looks mor elike dots, and dots look more like bamboo. Perhaps swap the symbols". The flowers, dragons, winds and seasons "all look good". Michael also suggested "a high contrast version, or one that works in black and white", and asked for both to be presented as accessibility.
 
 **Done.**
 

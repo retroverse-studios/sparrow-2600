@@ -22,7 +22,7 @@ More than one model may be used as the work goes on.
 
 I asked whether mahjong could work on a 2600, and for one cartridge with a choice of solitaire or a game for several people passing a joystick. I suggested the high-resolution picture over about 60% of the screen. I asked for computer players, for more than one set of rules, and for recorded speech like the *Berzerk* hack for people without an AtariVox. I also asked for the QuadTari, two joysticks and paddles. I chose Hong Kong rules and the name Sparrow 2600, and I set the aim: to see how much the 6507 and the TIA can do.
 
-I tried the tile test and had the marks for dots and bamboo changed over, because each looked like the other. I also asked for a high-contrast choice, and for tiles that work in black and white.
+I tried the tile test and had the marks for dots and bamboo changed over, because each looked like the other. For accessibility, I also asked for a high-contrast choice, and for tiles that work in black and white.
 
 I approve each milestone before the next one starts.
 
