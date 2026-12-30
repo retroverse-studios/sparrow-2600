@@ -93,3 +93,29 @@ Hong Kong rules need more RAM than draft 2's cartridge had, so draft 3 moved to 
 - The picture test passed a cartridge with a wrong colour in it. It had read the right colours from the cartridge it was testing. It has its own list now. Breaking the cartridge on purpose showed this.
 
 **Next.** Michael runs it, on the 7800 and the 2600 Jr first.
+
+## 2026-12-30, session 1 continued: milestone 2 started, the tile test
+
+**Asked.** Michael is away from the consoles: "What your suggestion. Wait till I get back home?" The model suggested starting on the tiles, which are not game logic and can be tried on a laptop, and leaving solitaire until the display has been tested. Michael said yes. Milestone 1 stays open.
+
+**Came back.** A cartridge with a key to the tiles, a quiz of all 42 that people mark themselves, and a solitaire board on which the joystick changes the raised marker and the colours. There are four of each to choose from.
+
+**Found on the way.**
+
+- The blue text of milestone 1 is dim, at about 4 to 1 against black where the white is 14 to 1. That is in an emulator's palette. A television will have its own view.
+- SOLID, the lit block with the figure cut out, is the easiest marker to see and the hardest tile to read.
+- The new work shares the display code with milestone 1. Its four cartridges came out the same, byte for byte, so what goes on the consoles is what was tested.
+
+**Next.** People try the quiz. Michael picks a marker and colours, and runs milestones 1 and 2 on the consoles when he is home.
+
+## 2026-12-31: the tiles, looked at
+
+**Asked.** Michael tried the tile test: "bamboo looks mor elike dots, and dots look more like bamboo. Perhaps swap the symbols". The flowers, dragons, winds and seasons "all look good". Michael also suggested "a high contrast version, or one that works in black and white".
+
+**Done.**
+
+- Dots now have the three small marks and bamboo the two wide ones. This changes the tiles in the milestone 1 cartridge too, but none of its code.
+- A fifth set of colours, all in the brightest white, and a COLOUR option in the plan for the menu.
+- In black and white every tile can still be told apart. A test now fails if two tiles have the same shape. The closest pairs are 6 and 8, and 8 and 9, which differ by two dots.
+
+**Next.** A marker and a set of colours are still to be chosen, and someone new to the tiles has to try the quiz.

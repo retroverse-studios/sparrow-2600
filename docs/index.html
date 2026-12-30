@@ -21,7 +21,7 @@
 <header class="wrap">
   <h1>Sparrow <span>2600</span></h1>
   <p class="lede">Mahjong for the Atari 2600. Play solitaire on your own, or sit down at a table for four and let the console fill the empty seats.</p>
-  <p class="state"><strong>In development. There is no game ROM yet.</strong> So far there is a specification, the rules in working Python, the mock-up below, and two small test cartridges, one for the cartridge format and one for the display. There is no game to play or download.</p>
+  <p class="state"><strong>In development. There is no game ROM yet.</strong> So far there is a specification, the rules in working Python, the mock-up below, and three small test cartridges, for the cartridge format, the display and the tiles. There is no game to play or download.</p>
 </header>
 
 <main class="wrap">
@@ -43,7 +43,7 @@
       <figcaption><b>Mock-up</b> The table game</figcaption>
     </figure>
   </div>
-  <p class="small">A tile is a number with its suit marked underneath: blocks for dots, strokes for bamboo, a bar for characters. Winds and dragons are letters, except the white dragon, which is an empty frame. The bottom row names the tile you are on.</p>
+  <p class="small">A tile is a number with its suit marked underneath: three small marks for dots, two wide ones for bamboo, a bar for characters. The mock-up has the first two the other way round, from before they were swapped. Every tile can be told by its shape, without colour. Winds and dragons are letters, except the white dragon, which is an empty frame. The bottom row names the tile you are on.</p>
 </section>
 
 <section>
@@ -64,8 +64,8 @@
   <p>They are done in order. The first two are tests on real consoles, because the rest depends on them. None is finished yet.</p>
   <ol class="miles">
     <li><b>M0</b><div><h3>Cartridge check <span>Done</span></h3><p>A small ROM that tests the cartridge format. It has passed on real consoles.</p></div></li>
-    <li class="next"><b>M1</b><div><h3>Display <span>Now</span></h3><p>Twelve tiles across and eight down, with a steady picture. It is built and works in emulation. The hardware tests come next.</p></div></li>
-    <li><b>M2</b><div><h3>Tiles</h3><p>Can someone new to them tell 42 tiles apart from the sofa?</p></div></li>
+    <li><b>M1</b><div><h3>Display <span>Built</span></h3><p>Twelve tiles across and eight down, with a steady picture. It is built and works in emulation. The hardware tests come next.</p></div></li>
+    <li class="next"><b>M2</b><div><h3>Tiles <span>Now</span></h3><p>Can someone new to them tell 42 tiles apart from the sofa? There is a quiz on a test cartridge to find out.</p></div></li>
     <li><b>M3</b><div><h3>Solitaire</h3><p>The first release you can play.</p></div></li>
     <li><b>M4</b><div><h3>Beginner table</h3><p>One person against three computer players.</p></div></li>
     <li><b>M5</b><div><h3>Hong Kong table</h3><p>Claims, kongs, flowers, full scoring, the hard player and the hint.</p></div></li>

@@ -91,3 +91,28 @@ Without a joystick the first paddle's button goes forward. The screens, in order
 The 7800 and the 2600 Jr are the two that milestone 1 needs. The others can come later.
 
 **Decision:** open. Section 4 of [`SPEC.md`](SPEC.md) has the fallbacks if the late `HMOVE` fails.
+
+## Milestone 2: the tile test
+
+Can someone new to the tiles tell them apart, how should a raised tile be marked, and which colours are best? The tile shapes can be tried in Stella on a laptop. The colours, and reading from the couch, need a television.
+
+**Build:** `make`. `make run` opens it in Stella.
+
+- `build/sparrow-m2-pal60.bin` for PAL consoles
+- `build/sparrow-m2-ntsc.bin` for NTSC consoles and emulators
+
+**The quiz.** The first screen shows what each group of tiles looks like. Let the person read it for as long as they like, then press fire. All 42 tiles come up in a shuffled order:
+
+1. They say the name out loud.
+2. Press fire to see it.
+3. Push right if they had it, or left if not.
+
+The last screen has the score and every tile they missed. Write both down before pressing fire. 38 or more is a pass.
+
+**The board.** SELECT goes from the first screen to a full solitaire board. Left and right change how raised tiles are marked: LINE, CORNERS, SHADOW and SOLID. Up and down change the colours, SET1 to SET5. SET5 is high contrast, all white on black. The tiles never depend on colour, so a black and white television should do as well. The quiz uses the colours that were left showing. RESET goes back to the first screen.
+
+| Who (new to the tiles?) | Screen and distance | Colours | Score of 42 | Missed | Date and notes |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+**Best marker:** not chosen. **Best colours:** NTSC not chosen, PAL60 not chosen.

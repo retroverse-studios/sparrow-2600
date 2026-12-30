@@ -2,11 +2,11 @@
 
 Mahjong for the Atari 2600: a solitaire game and a four-seat table game on one cartridge.
 
-**Status, 30 December 2026: in development. There is no game to play yet.** What exists is a [specification](SPEC.md), the rules in working Python, a mock-up of three screens, and two test cartridges. The first checks the E7 cartridge format and has passed on real consoles. The second draws the tiles and text the way the game will. It works in emulation, and the hardware tests come next. [`HARDWARE.md`](HARDWARE.md) has the results.
+**Status, 30 December 2026: in development. There is no game to play yet.** What exists is a [specification](SPEC.md), the rules in working Python, a mock-up of three screens, and three test cartridges. The first checks the E7 cartridge format and has passed on real consoles. The second draws the tiles and text the way the game will. The third is a quiz, to find out whether people can tell the tiles apart. Those two work in emulation, and the hardware tests come next. [`HARDWARE.md`](HARDWARE.md) has the results.
 
 ![Mock-up of three planned screens: the menu, a solitaire board and the table game](docs/sparrow-2600-mockup.png)
 
-*A mock-up, made to plan the screens. It is not a picture of a running game.*
+*A mock-up, made to plan the screens. It is not a picture of a running game. The marks for dots and bamboo have since changed places.*
 
 ## The plan
 
@@ -14,6 +14,7 @@ Mahjong for the Atari 2600: a solitaire game and a four-seat table game on one c
 - **Table game.** One to four people play and the console fills the empty seats. There are Beginner rules for learning and Hong Kong rules with full scoring.
 - **Computer players** at three levels, and a hint that shows what the hardest one would discard.
 - **Controllers.** One shared joystick, two joysticks, four through a QuadTari, or two pairs of paddles.
+- **Accessibility.** Every tile can be told by its shape, without colour, so the game works in black and white. There will be a high-contrast choice, all white on black.
 - **Cartridge.** 16K of ROM and 2K of RAM in the E7 format. The 6507 and the TIA do all the work, with no ARM chip or other coprocessor.
 
 [`SPEC.md`](SPEC.md) lists which parts have been tested in Python and which are estimates.
@@ -24,7 +25,7 @@ Mahjong for the Atari 2600: a solitaire game and a four-seat table game on one c
 | --- | --- | --- |
 | M0 | Cartridge check | Done |
 | M1 | Display | Built, waiting for hardware results |
-| M2 | Tiles | |
+| M2 | Tiles | Test built, waiting for people to try it |
 | M3 | Solitaire, the first playable release | |
 | M4 | Beginner table, one person | |
 | M5 | Hong Kong table, one person | |
@@ -40,8 +41,8 @@ You need Python 3 and [DASM](https://dasm-assembler.github.io/).
 
 ```sh
 make           # build the test cartridges, NTSC and PAL60, in build/
-make test      # check the cartridges and the rules, about half a minute
-make run       # open the display test in Stella
+make test      # check the cartridges and the rules, about a minute
+make run       # open the tile test in Stella
 make sim       # simulate rounds between computer players (slow)
 make preview   # the landing page, at http://localhost:8000
 ```

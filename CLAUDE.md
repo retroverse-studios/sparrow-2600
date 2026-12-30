@@ -4,9 +4,9 @@ Mahjong for the Atari 2600, in 6502 assembly for DASM. `SPEC.md` is the plan. Th
 
 ## Commands
 
-- `make`: build the NTSC and PAL60 ROMs into `build/`. For now these are the test cartridges of milestones 0 and 1.
+- `make`: build the NTSC and PAL60 ROMs into `build/`. For now these are the test cartridges of milestones 0 to 2.
 - `make test`: build, then run every test in `tests/`.
-- `make run`: open the NTSC ROM in Stella.
+- `make run`: open the newest NTSC ROM in Stella. `make run-m1` and `make run-m0` open the older ones.
 - `make sim`: run the rule checks, then simulated rounds.
 - `make preview`: serve the landing page at http://localhost:8000.
 

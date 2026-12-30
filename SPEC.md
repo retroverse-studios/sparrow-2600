@@ -198,6 +198,8 @@ Each cell row has an upper colour (pixel rows 0 to 4) and a lower colour (rows 5
 
 **Changed in milestone 1.** The plan was to split the row loop in two and change colour once between them, because a colour for every row of dots might leave no time for the paddle. Both fit. Each row of dots takes its colour from an 11-byte table, called a style, and each cell row has a pointer to its style. Two colours is one kind of style. There can be others, such as a different split for letters.
 
+Milestone 2 has five sets of colours to choose from, in `tools/m2_screens.py`. In 6502.ts's palettes the blue text of milestone 1 has a contrast of about 4 to 1 with black, against 14 to 1 for the white, so the others use lighter text. The last is high contrast: everything in the brightest white.
+
 **Budget per pair of scanlines (152 cycles):** graphics about 100, HMOVE and its registers about 22, loop and sync about 8. That leaves about 22 cycles.
 
 As built: graphics 100, colours 13, HMOVE and its registers 18, paddle 11, loop 5. That is 147, so 5 cycles are left. Anything new inside the loop has to replace something.
@@ -208,8 +210,8 @@ As built: graphics 100, colours 13, HMOVE and its registers 18, paddle 11, loop 
 
 | Tile number | Tiles | Drawn as |
 |---|---|---|
-| 0 to 8 | Dots 1 to 9 | Digit above two blocks |
-| 9 to 17 | Bamboo 1 to 9 | Digit above three vertical strokes |
+| 0 to 8 | Dots 1 to 9 | Digit above three small marks |
+| 9 to 17 | Bamboo 1 to 9 | Digit above two wide marks |
 | 18 to 26 | Characters 1 to 9 | Digit above a solid bar |
 | 27 to 30 | East, South, West, North | Tall letter |
 | 31, 32 | Red, Green dragon | Tall letter |
@@ -226,15 +228,17 @@ Examples (5 of dots, 5 of bamboo, 5 of characters, East, flower 2, season 2):
 .....#.   .....#.   .....#.   .####..   .#.....   .#.....
 .####..   .####..   .####..   .####..   .#####.   .#####.
 .......   .......   .......   .#.....   .......   .......
-.##.##.   #..#..#   #######   .#.....   #.#.#.#   ..###..
-.##.##.   #..#..#   .......   .#####.   .#.#.#.   .#####.
+#..#..#   .##.##.   #######   .#.....   #.#.#.#   ..###..
+#..#..#   .##.##.   .......   .#####.   .#.#.#.   .#####.
 .......   .......   .......   .......   .......   .......
 .......   .......   .......   .......   .......   .......
 ```
 
+- **Dots and bamboo changed places** on 31 December 2026. Michael saw that the wide marks looked more like bamboo and the small ones more like dots. The mock-up still shows them the old way round.
+- **Accessibility.** Nothing depends on colour. Any two tiles must differ in shape, and a test checks it, so the game works in black and white. The COLOUR option in the menu (section 5) has a high-contrast choice.
 - **No frames around tiles.** They were unreadable in the first mock-up.
 - **Name the selected tile in words** on the bottom row. Every name fits 12 characters.
-- **Raised tiles** (solitaire) use a second glyph set with row 9 filled. Test alternatives in milestone 2.
+- **Raised tiles** (solitaire) use a second glyph set. Milestone 2 has four to choose from: a line in row 9, corners in row 9, a shadow down the right side and along the bottom, and a lit block with the figure cut out.
 - **Cursor:** blink the tile by swapping its glyph with a blank about every 16 frames.
 
 Glyphs: 42 tiles, 42 raised tiles, 36 letters and digits, and a few symbols. About 126 glyphs at 25 per page is six pages, or 1.5K, plus 252 bytes of pointer tables.
@@ -261,6 +265,7 @@ MORE opens a second page:
 | BOARD | SHORT, FULL (solitaire only) | FULL |
 | SOUND | OFF, ON, VOX (AtariVox) | ON |
 | VIEW | STEADY, BLEND | STEADY |
+| COLOUR | NORMAL, HIGH (all white on black) | NORMAL |
 
 - Hide options that do not apply. STICKS allows at most two people.
 - Do not use the TV Type switch for options, because it is a momentary Pause button on the 7800.
