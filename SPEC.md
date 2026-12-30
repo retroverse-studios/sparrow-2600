@@ -98,7 +98,13 @@ The Superchip in draft 2 had 3 spare bytes, which cannot hold Hong Kong mode.
 
 Source for the E7 and 3E+ reports: https://forums.atariage.com/topic/353882-which-bankswitching-should-i-use/
 
-E7 is the most compatible choice with enough RAM. It costs us ROM, which is why solitaire boards are now generated. One compatibility list mentions an M-Network cartridge problem, and 2600+ support is unconfirmed, so milestone 0 tests the format before anything else is built.
+E7 is the most compatible choice with enough RAM. It costs us ROM, which is why solitaire boards are now generated. One compatibility list mentions an M-Network cartridge problem, and 2600+ support is unconfirmed, so milestone 0 tests the format before anything else is built. Results go in `HARDWARE.md`.
+
+Found while building milestone 0:
+
+- The studio's own *B3/S23* is an E7 cartridge that uses the RAM. Its manual records it running from a Harmony on a real 2600. It does not check every bank.
+- Someone on AtariAge reported an E7 game that ran in Stella and locked up on a Harmony at the first bank switch (https://forums.atariage.com/topic/340351-issues-with-e7-style-bank-switching/). We have seen only a search extract, not the cause.
+- The UnoCart firmware uses the same addresses as section 3.2.
 
 ### 3.2 E7 memory map
 
@@ -122,6 +128,9 @@ Rules:
 - The read and write ports differ, so never use `INC`, `DEC`, `ASL` or similar on cartridge RAM.
 - Reading a write address corrupts that byte.
 - Only use the four 256-byte banks. Keep the 1K block free for later. This also makes a port to 3E+ easier.
+- Switch banks by reading a hotspot, never by writing to it. The cartridge drives the data bus at those addresses, so a write would fight it.
+- Keep one `LDA $FFE5` in the ROM. Stella and the UnoCart recognise E7 by a few byte patterns, and that is one of them.
+- Leave the last byte of each 256-byte bank unused. 6502.ts, the emulator in the studio's web pages, cannot write it.
 - Reach cartridge RAM only through macros, so that the ports can move in another edition.
 
 ## 4. Display
@@ -621,7 +630,7 @@ Kernel code, bank 0 glyphs and RAM bank 0 are all visible at once, which is what
 
 ```
 sparrow-2600/
-  README.md, AI-USE.md, JOURNAL.md, CLAUDE.md, LICENSE
+  README.md, AI-USE.md, JOURNAL.md, HARDWARE.md, CLAUDE.md, LICENSE
   SPEC.md
   Makefile
   src/        main, kernel, menu, solitaire, table, claims, wincheck, score, players, input, sound

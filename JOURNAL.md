@@ -52,4 +52,22 @@ Hong Kong rules need more RAM than draft 2's cartridge had, so draft 3 moved to 
 
 **Different from the sibling folders.** The site is in `docs/`, not `site/`, and everything is under MIT, where most siblings put their documents under a Creative Commons licence. Both are what Michael asked for.
 
-**Next.** Michael's review, then the public repo, the web address and an issue for each milestone. After that, milestone 0.
+**Published.** Michael said yes the same day. The repo went public, the page went up at [sparrow-2600.retroverse.studio](https://sparrow-2600.retroverse.studio/), and milestones M0 to M8 became issues 1 to 9.
+
+## 2026-12-30, session 1 continued: milestone 0, the cartridge check
+
+**Asked.** "Begin."
+
+**Came back.** A 16K E7 cartridge that tests itself, with a row on screen for each RAM bank and each ROM bank, and a sheet for the hardware results. It passes in emulation. It has not been reported on from a real console yet.
+
+**What was known already.** The studio's *B3/S23* is an E7 game, and its manual says it ran from Michael's Harmony on a real 2600. Against that, a search turned up someone whose E7 game ran in Stella and locked up on a Harmony at the first bank switch. The thread itself could not be read by the model. So the test puts its whole program in the ROM that never switches, shows a picture for a second before the first switch, and lights up each row before touching it.
+
+**Added.** The spare 1K of RAM is tested as well, though the spec does not need it, because each trip to the consoles is Michael's time. It does not count towards PASS.
+
+**Mistakes, and what showed them.**
+
+- The first build drew 258 lines, not 262. The emulator's line count showed it.
+- All four RAM banks said NO in one emulator and OK in another. The cartridge was right. 6502.ts, which the studio's web pages use, cannot write the last byte of an E7 RAM bank. One changed character in a copy of it made the cartridge pass. The spec now says to leave that byte alone.
+- One test on a cartridge broken on purpose failed, because the model expected the wrong answer. If the RAM does not switch, the bank filled last still reads back correctly.
+
+**Next.** Michael runs it on the consoles in `HARDWARE.md`.
