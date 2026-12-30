@@ -1,0 +1,58 @@
+/* Colours from the mock-up: yellow title, blue menu, off-white tiles, cyan marks, green for the chosen line. */
+:root { --ink:#e0e0ce; --soft:#a9b4bb; --title:#ecd35c; --blue:#7ab8e8; --cyan:#64c7e0; --green:#7ed58a; --line:#2b3f4e;
+        --disp:ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+        --body:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+* { box-sizing:border-box; }
+html { background:#000; color-scheme:dark; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body { margin:0; color:var(--ink); font:400 1.08rem/1.6 var(--body); }
+.wrap { max-width:1020px; margin:0 auto; padding-left:1.25rem; padding-right:1.25rem; }
+p { margin:.7rem 0; max-width:42rem; }
+a { color:var(--cyan); text-underline-offset:.18em; }
+a:focus-visible { outline:3px solid var(--cyan); outline-offset:3px; }
+
+header { padding-top:3rem; }
+h1, h2 { font-family:var(--disp); text-transform:uppercase; line-height:1.1; }
+h1 { color:var(--title); font-weight:800; font-size:clamp(2.2rem, 10.5vw, 6.4rem); letter-spacing:-.02em; margin:0 0 1.2rem; }
+/* The planned picture has fine gaps between its lines, so the title does too. */
+@supports ((-webkit-background-clip:text) or (background-clip:text)) {
+  h1 { color:transparent; background:repeating-linear-gradient(var(--title) 0 4px, #000 4px 6px); -webkit-background-clip:text; background-clip:text; }
+}
+h1 span { white-space:nowrap; }
+.lede { font-size:clamp(1.2rem, 3vw, 1.5rem); line-height:1.4; margin:0; }
+.state { border:2px solid var(--title); padding:.9rem 1.1rem; margin:1.6rem 0 0; }
+.state strong { color:var(--title); }
+
+section { padding-top:3.4rem; }
+h2 { color:var(--blue); font-weight:700; font-size:clamp(1.35rem, 4.6vw, 1.9rem); margin:0 0 .7rem; }
+.small { font-size:.98rem; color:var(--soft); }
+
+/* One picture holds three screens, each 630 of its 1920 pixels wide. Each figure shows one. */
+.screens { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:1.2rem; margin:1.4rem 0 1rem; }
+figure { margin:0; }
+.screens img { display:block; width:100%; height:auto; aspect-ratio:630/612; object-fit:cover; border:2px solid var(--line); background:#000; }
+.one { object-position:0 0; } .two { object-position:50% 0; } .three { object-position:100% 0; }
+figcaption { margin-top:.5rem; font-size:.98rem; }
+figcaption b { font:700 .85rem/1 var(--disp); text-transform:uppercase; color:#000; background:var(--title); padding:.2rem .45rem; margin-right:.4rem; }
+
+.features { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0 2.5rem; margin:1.2rem 0 0; }
+.features div { border-top:1px solid var(--line); padding:.9rem 0; }
+dt, h3 { font:700 1.08rem/1.4 var(--body); color:var(--green); margin:0; }
+dd { margin:.2rem 0 0; }
+
+.miles { list-style:none; margin:1.2rem 0 0; padding:0; }
+.miles li { display:grid; grid-template-columns:3rem minmax(0, 1fr); gap:.6rem; border-top:1px solid var(--line); padding:.8rem 0; }
+.miles b { font:700 1.08rem/1.4 var(--disp); color:var(--blue); }
+.miles p { margin:.1rem 0 0; }
+.miles span { font:700 .85rem/1 var(--disp); text-transform:uppercase; color:var(--soft); margin-left:.4rem; }
+.miles .next span { color:#000; background:var(--title); padding:.2rem .45rem; }
+
+.links { list-style:none; margin:1rem 0 0; padding:0; }
+.links a { display:inline-block; padding:.55rem 0; }
+
+footer { margin-top:3.4rem; padding-bottom:2.6rem; font-size:.98rem; color:var(--soft); }
+footer p { border-top:2px solid var(--line); padding-top:1.4rem; max-width:none; }
+
+@media (max-width:760px) {
+  header { padding-top:1.8rem; }
+  .screens, .features { grid-template-columns:minmax(0, 1fr); }
+}

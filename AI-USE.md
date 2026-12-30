@@ -1,0 +1,47 @@
+# How AI was used to make Sparrow 2600
+
+Some people in the Atari 2600 scene would rather not play or support games made with AI. This page is here so they can decide with the facts in front of them. It will be updated as the game is built.
+
+## Where the project is
+
+The project has a specification, the rules in Python, a mock-up of three screens and a web page. There is no 6502 code and no ROM.
+
+## What generative AI models did
+
+- **Specification.** Wrote [`SPEC.md`](SPEC.md) through three drafts, including the display method, the memory plan, the cartridge format, the Beginner rules and the milestones.
+- **Code.** Wrote the rules, scoring, computer players and solitaire dealer in [`tools/sparrow_reference.py`](tools/sparrow_reference.py). There is no game code yet.
+- **Tests.** Wrote the checks described below.
+- **Art.** Designed the tiles in the spec and made the mock-up.
+- **Text and site.** Wrote the README, the journal, this page and the [landing page](https://sparrow-2600.retroverse.studio/).
+- **Research.** Looked up the Hong Kong rules, earlier games, controllers and cartridge formats. The sources are linked in the spec.
+- **Sound.** None yet.
+
+More than one model may be used as the work goes on.
+
+## What I did
+
+I asked whether mahjong could work on a 2600, and for one cartridge with a choice of solitaire or a game for several people passing a joystick. I suggested the high-resolution picture over about 60% of the screen. I asked for computer players, for more than one set of rules, and for recorded speech like the *Berzerk* hack for people without an AtariVox. I also asked for the QuadTari, two joysticks and paddles. I chose Hong Kong rules and the name Sparrow 2600, and I set the aim: to see how much the 6507 and the TIA can do.
+
+I approve each milestone before the next one starts.
+
+I am a long-time watcher of the 2600 scene who makes things with AI. I am not an expert on this machine, and I am a beginner at mahjong.
+
+## What AI did not make
+
+- Mahjong, and the Hong Kong rules and scoring, which players worked out over many years.
+- [*Solo Mah Jong*](https://forums.atariage.com/topic/328102-solo-mah-jong-atari-2600/) by Domeshtan, an earlier 2600 game. No code from it is used.
+- The ways of drawing on this machine that the 2600 scene's programmers worked out, and the reports from AtariAge members that the cartridge choice rests on.
+- The [DASM](https://dasm-assembler.github.io/) assembler and the [Stella](https://stella-emu.github.io/) emulator, which the game will be built and run with.
+
+## How the work is checked
+
+- There is no cartridge to play yet. When there is, I will play it in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. I also have an UnoCart and a Wi-Fi cartridge and plan to test on those.
+- I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
+- `make test` checks the Python rules. It tries all 118,800 one-suit hands and expects 13,259 wins, scores 17 example hands, checks payments and claims, and replays 60 solitaire deals to an empty board. It also plays 40 simulated rounds, in which no tile may go missing and the scores must total zero.
+- The display timing, memory and speed figures in the spec are worked out on paper. Milestones 0 and 1 test them.
+
+Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/sparrow-2600/issues) or send a pull request.
+
+## The project history
+
+Commits made with a model's help carry a co-author line that names it, starting with the first. The planning before that commit was also done with AI. Treat the whole of *Sparrow 2600* as made with AI help.

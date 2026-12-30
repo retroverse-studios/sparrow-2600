@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparrow 2600: mahjong for the Atari 2600</title>
+<meta name="description" content="A mahjong game for the Atari 2600, with solitaire and a four-seat table game. In development. There is no ROM yet.">
+<meta property="og:title" content="Sparrow 2600: mahjong for the Atari 2600">
+<meta property="og:description" content="Solitaire and a four-seat table game on one cartridge. In development. There is no ROM yet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sparrow-2600.retroverse.studio/">
+<meta property="og:image" content="https://sparrow-2600.retroverse.studio/sparrow-2600-mockup.png">
+<meta property="og:image:alt" content="Mock-up of three planned screens">
+<link rel="canonical" href="https://sparrow-2600.retroverse.studio/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wrap">
+  <h1>Sparrow <span>2600</span></h1>
+  <p class="lede">Mahjong for the Atari 2600. Play solitaire on your own, or sit down at a table for four and let the console fill the empty seats.</p>
+  <p class="state"><strong>In development. There is no ROM yet.</strong> So far there is a specification, the rules in working Python, and the mock-up below. Nothing here can be played or downloaded.</p>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>What it should look like</h2>
+  <p>These are <strong>mock-ups</strong>, made to plan the screens. They are not pictures of a running game, and the real one may look different.</p>
+  <div class="screens">
+    <figure>
+      <img class="one" src="sparrow-2600-mockup.png" width="1920" height="612" alt="Mock-up of the menu. Game: table. Rules: Hong K. People: 1. Input: shared. Level: normal. More. Start.">
+      <figcaption><b>Mock-up</b> The menu</figcaption>
+    </figure>
+    <figure>
+      <img class="two" src="sparrow-2600-mockup.png" width="1920" height="612" alt="Mock-up of solitaire. Six rows of twelve tiles, with 144 tiles left, 13 moves, and the chosen tile named as 5 bamboo.">
+      <figcaption><b>Mock-up</b> Solitaire</figcaption>
+    </figure>
+    <figure>
+      <img class="three" src="sparrow-2600-mockup.png" width="1920" height="612" alt="Mock-up of the table game. A row of discards, a set laid down, the question chow or no, and the player's hand.">
+      <figcaption><b>Mock-up</b> The table game</figcaption>
+    </figure>
+  </div>
+  <p class="small">A tile is a number with its suit marked underneath: blocks for dots, strokes for bamboo, a bar for characters. Winds and dragons are letters, except the white dragon, which is an empty frame. The bottom row names the tile you are on.</p>
+</section>
+
+<section>
+  <h2>Planned features</h2>
+  <dl class="features">
+    <div><dt>Solitaire</dt><dd>Clear a layered board of 144 tiles by matching free pairs, or a shorter board of 104. The console shuffles and deals, and every deal can be cleared. Undo goes all the way back.</dd></div>
+    <div><dt>A table for four</dt><dd>One to four people play. The console plays the other seats and never looks at your hand.</dd></div>
+    <div><dt>Two sets of rules</dt><dd>Beginner, for learning. Hong Kong, with chow, pung and kong, flowers, and a list of what your winning hand scored.</dd></div>
+    <div><dt>Three levels, and a hint</dt><dd>Easy, normal and hard. The hint shows what the hard player would discard from your hand.</dd></div>
+    <div><dt>Your choice of controller</dt><dd>One joystick passed round, two joysticks, four on a QuadTari, or two pairs of paddles.</dd></div>
+    <div><dt>Calls you can see</dt><dd>Every call shows on screen. With an AtariVox plugged in, the game says it too.</dd></div>
+    <div><dt>No extra processor</dt><dd>A 16K cartridge with 2K of RAM. The console's own chips do all the work.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2>Milestones</h2>
+  <p>They are done in order. The first two are tests on real consoles, because the rest depends on them. None is finished yet.</p>
+  <ol class="miles">
+    <li class="next"><b>M0</b><div><h3>Cartridge check <span>Next</span></h3><p>A small ROM that tests the cartridge format on several consoles and flash cartridges.</p></div></li>
+    <li><b>M1</b><div><h3>Display</h3><p>Twelve tiles across and eight down, with a steady picture.</p></div></li>
+    <li><b>M2</b><div><h3>Tiles</h3><p>Can someone new to them tell 42 tiles apart from the sofa?</p></div></li>
+    <li><b>M3</b><div><h3>Solitaire</h3><p>The first release you can play.</p></div></li>
+    <li><b>M4</b><div><h3>Beginner table</h3><p>One person against three computer players.</p></div></li>
+    <li><b>M5</b><div><h3>Hong Kong table</h3><p>Claims, kongs, flowers, full scoring, the hard player and the hint.</p></div></li>
+    <li><b>M6</b><div><h3>More people</h3><p>Up to four, with every controller, and hands kept private on one TV.</p></div></li>
+    <li><b>M7</b><div><h3>Finish</h3><p>Sound, title screen, AtariVox, high scores and a manual.</p></div></li>
+    <li><b>M8</b><div><h3>Voice Edition <span>Optional</span></h3><p>A larger cartridge with recorded calls that needs no AtariVox.</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Why a sparrow?</h2>
+  <p>In Cantonese, mahjong is <span lang="zh-Hant">麻雀</span>, the word for sparrow.</p>
+  <p>This is not the first mahjong on the 2600. <a href="https://forums.atariage.com/topic/328102-solo-mah-jong-atari-2600/">Solo Mah Jong</a> by Domeshtan came out in 2021, for a keyboard controller.</p>
+</section>
+
+<section>
+  <h2>How it is made</h2>
+  <p>Sparrow 2600 is made with the help of generative AI models, under the direction of Michael Borck. The models wrote the specification, the Python rules, the mock-up and this page. Michael decides what the game is, and will check it by playing it. <a href="https://github.com/retroverse-studios/sparrow-2600/blob/main/AI-USE.md">How AI is used</a> says which parts the models made and how the work is checked.</p>
+  <ul class="links">
+    <li><a href="https://github.com/retroverse-studios/sparrow-2600">The project on GitHub</a></li>
+    <li><a href="https://github.com/retroverse-studios/sparrow-2600/blob/main/SPEC.md">The specification</a></li>
+    <li><a href="https://github.com/retroverse-studios/sparrow-2600/blob/main/JOURNAL.md">The journal</a></li>
+    <li><a href="https://2600.retroverse.studio">More 2600 games from RetroVerse Studios</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>A <a href="https://2600.retroverse.studio">RetroVerse Studios</a> project, under the MIT licence. See also the book <a href="https://michael-borck.github.io/design-the-game-direct-ai/"><em>Design the Game, Direct the AI</em></a>. Atari and Atari 2600 are trademarks of their owner, which has no part in this.</p>
+</footer>
+
+</body>
+</html>
