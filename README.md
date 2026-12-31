@@ -56,6 +56,7 @@ make preview   # the landing page, at http://localhost:8000
 | [`HARDWARE.md`](HARDWARE.md) | How to run the test cartridges, and what happened on real machines |
 | [`JOURNAL.md`](JOURNAL.md) | How the project came about, step by step |
 | [`AI-USE.md`](AI-USE.md) | What generative AI models made, what Michael did, and how the work is checked |
+| [`LYRICS.md`](LYRICS.md) | The words of *Pull Up a Chair*, a song about the game, on [the page](https://sparrow-2600.retroverse.studio/#song) and on [Third Voice](https://third-voice.retroverse.studio/) |
 
 ## Prior art
 

@@ -28,6 +28,10 @@ I approve each milestone before the next one starts.
 
 I am a long-time watcher of the 2600 scene who makes things with AI. I am not an expert on this machine, and I am a beginner at mahjong.
 
+## The song
+
+*Pull Up a Chair*, the song on the game's page, is not in the cartridge. Generative AI models wrote its words, from the game's README and specification, and made its music and singing. Michael Borck picked it by ear from three takes. [How the song was made](https://third-voice.retroverse.studio/making-of.html) is told in the Third Voice project, which keeps a song for each game.
+
 ## What AI did not make
 
 - Mahjong, and the Hong Kong rules and scoring, which players worked out over many years.

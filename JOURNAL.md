@@ -119,3 +119,9 @@ Hong Kong rules need more RAM than draft 2's cartridge had, so draft 3 moved to 
 - In black and white every tile can still be told apart. A test now fails if two tiles have the same shape. The closest pairs are 6 and 8, and 8 and 9, which differ by two dots.
 
 **Next.** A marker and a set of colours are still to be chosen, and someone new to the tiles has to try the quiz.
+
+## 2026-12-31: a song
+
+**Asked.** Michael asked for songs for the newest games, Sparrow among them, for the studio's radio station.
+
+**Done.** *Pull Up a Chair*, a jazz waltz about the two ways to play: clearing a board of 144 tiles alone, and a table of four where the console takes the empty chairs. The words keep to mahjong and to what the spec plans, and come from the README and SPEC.md. Michael read them, and picked one of three takes by ear. The song is on the landing page and on Third Voice, with its words in LYRICS.md, and AI-USE.md says how it was made.
