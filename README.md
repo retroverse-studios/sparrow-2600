@@ -2,7 +2,7 @@
 
 Mahjong for the Atari 2600: a solitaire game and a four-seat table game on one cartridge.
 
-**Status, 30 December 2026: in development. There is no game to play yet.** What exists is a [specification](SPEC.md), the rules in working Python, a mock-up of three screens, and three test cartridges. The first checks the E7 cartridge format and has passed on real consoles. The second draws the tiles and text the way the game will. The third is a quiz, to find out whether people can tell the tiles apart. Those two work in emulation, and the hardware tests come next. [`HARDWARE.md`](HARDWARE.md) has the results.
+**Status, 1 January 2027: in development. There is no game to play yet.** What exists is a [specification](SPEC.md), the rules in working Python, a mock-up of three screens, and three test cartridges. The first checks the E7 cartridge format and has passed on real consoles. The second draws the tiles and text the way the game will. The third is a quiz, to find out whether people can tell the tiles apart. Those two work in emulation, and the hardware tests come next. [`HARDWARE.md`](HARDWARE.md) has the results.
 
 ![Mock-up of three planned screens: the menu, a solitaire board and the table game](docs/sparrow-2600-mockup.png)
 

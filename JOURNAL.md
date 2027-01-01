@@ -125,3 +125,26 @@ Hong Kong rules need more RAM than draft 2's cartridge had, so draft 3 moved to 
 **Asked.** Michael asked for songs for the newest games, Sparrow among them, for the studio's radio station.
 
 **Done.** *Pull Up a Chair*, a jazz waltz about the two ways to play: clearing a board of 144 tiles alone, and a table of four where the console takes the empty chairs. The words keep to mahjong and to what the spec plans, and come from the README and SPEC.md. Michael read them, and picked one of three takes by ear. The song is on the landing page and on Third Voice, with its words in LYRICS.md, and AI-USE.md says how it was made.
+
+## 2027-01-01: where things stand
+
+**Asked.** "Please document current state. I want to close this session."
+
+**State.** Every test passes, in emulation and in Python. No game logic has been written for the 2600 yet.
+
+| Milestone | Done | Still open |
+| --- | --- | --- |
+| M0, cartridge check | Passed on real consoles, issue #1 closed | Which consoles and cartridges, and whether any needed the `.e7` name |
+| M1, display | Built, works in emulation | The test on the 7800 and the 2600 Jr |
+| M2, tiles | Built, shapes changed after Michael tried them | A quiz by someone new to the tiles, a marker, and the colours |
+
+**Waiting for Michael.**
+
+1. Run `build/sparrow-m1-paddle-pal60.bin` on the 7800 and the 2600 Jr. Use a fresh copy, because the tiles have changed since the first build. Screen 7 is the one that shows a fault.
+2. Run `build/sparrow-m2-pal60.bin` on the same television, for the colours.
+3. Give the quiz to someone new to the tiles. `make run` opens it on a laptop, and 38 of 42 is a pass.
+4. Choose a marker and the normal colours. The model suggests LINE and SET2. Neither is agreed.
+
+`HARDWARE.md` has the steps, and the tables to fill in.
+
+**Next.** Record the results in `HARDWARE.md`, `SPEC.md` and issues #2 and #3. If the display passes, start solitaire (M3). If the late `HMOVE` fails, use a fallback from section 4 of the spec first. One of them shows only six tiles across, which would change the solitaire board, so solitaire waits for this test.
